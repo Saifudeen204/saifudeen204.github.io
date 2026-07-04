@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saifullahi Baba Said — Junior Web Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --blue:   #1F5C8B;
+      --sky:    #3B9FD1;
+      --gold:   #E8A838;
+      --light:  #F5F7FA;
+      --white:  #FFFFFF;
+      --gray:   #6B7280;
+      --text:   #1A2332;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(10px);
+      padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 20px;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: 14px;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #162840 60%, #1a3a5c 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 60% 40%, rgba(59,159,209,0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 30% 70%, rgba(232,168,56,0.05) 0%, transparent 40%);
+    }
+    .hero-content { position: relative; max-width: 720px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59,159,209,0.15);
+      border: 1px solid rgba(59,159,209,0.3);
+      color: var(--sky);
+      font-size: 13px; font-weight: 500;
+      padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 28px; letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 700; color: var(--white);
+      line-height: 1.1; margin-bottom: 8px;
+      letter-spacing: -1.5px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--sky); font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-size: 16px; color: rgba(255,255,255,0.65);
+      max-width: 520px; margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 14px 28px; border-radius: 8px;
+      font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,168,56,0.35); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.3); color: var(--white);
+      padding: 12px 28px; border-radius: 8px;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--sky); background: rgba(59,159,209,0.1); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 2px;
+      color: var(--sky); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 48px; letter-spacing: -0.5px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    .about-text p {
+      color: var(--gray); font-size: 16px;
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .about-text strong { color: var(--navy); }
+    .about-stats { display: grid; gap: 16px; }
+    .stat-card {
+      background: var(--light);
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px; border-radius: 0 8px 8px 0;
+    }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px; font-weight: 700; color: var(--navy);
+    }
+    .stat-label { font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--light); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .skill-card {
+      background: var(--white);
+      border-radius: 12px; padding: 24px;
+      border: 1px solid #E5E7EB;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .skill-icon { font-size: 28px; margin-bottom: 12px; }
+    .skill-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px; font-weight: 500;
+      background: rgba(31,92,139,0.08);
+      color: var(--blue); padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; gap: 28px; }
+    .project-card {
+      background: var(--light);
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid #E5E7EB;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+    .project-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      min-height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 56px;
+    }
+    .project-visual.alt {
+      background: linear-gradient(135deg, #1a3a1a 0%, #2d6a2d 100%);
+    }
+    .project-info { padding: 28px 24px; }
+    .project-badge {
+      display: inline-block;
+      background: rgba(31,92,139,0.1);
+      color: var(--blue); font-size: 11px;
+      font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 10px;
+      border-radius: 4px; margin-bottom: 12px;
+    }
+    .project-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .project-info p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .project-links { display: flex; gap: 12px; }
+    .link-btn {
+      font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: 6px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .link-live { background: var(--navy); color: var(--white); }
+    .link-live:hover { background: var(--blue); }
+    .link-code { border: 1.5px solid var(--navy); color: var(--navy); }
+    .link-code:hover { background: var(--navy); color: var(--white); }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--light); }
+    .edu-timeline { display: grid; gap: 20px; }
+    .edu-card {
+      background: var(--white); border-radius: 12px;
+      padding: 24px 28px; border: 1px solid #E5E7EB;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 20px; align-items: start;
+    }
+    .edu-year {
+      background: var(--navy); color: var(--gold);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 6px;
+      white-space: nowrap; text-align: center;
+    }
+    .edu-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--navy); margin-bottom: 4px;
+    }
+    .edu-card .school { color: var(--sky); font-size: 14px; font-weight: 500; }
+    .edu-card .grade { color: var(--gray); font-size: 13px; margin-top: 6px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-label { color: var(--gold); }
+    .contact-desc { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 40px; margin-top: -32px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 48px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white); text-decoration: none;
+      padding: 14px 22px; border-radius: 10px;
+      font-size: 14px; font-weight: 500;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-link:hover { background: rgba(59,159,209,0.2); border-color: var(--sky); }
+    .contact-link-icon { font-size: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e18;
+      text-align: center; padding: 24px;
+      color: rgba(255,255,255,0.3); font-size: 13px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 140px; }
+      .nav-links { display: none; }
+      .edu-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Said</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📍 Katsina, Nigeria — Open to Remote Work</div>
+    <h1>Saifullahi<br/><span>Baba Said</span></h1>
+    <div class="hero-role">Junior Web & Software Developer</div>
+    <p class="hero-desc">
+      I build clean, functional web applications using JavaScript, Java, HTML, CSS, and MySQL.
+      Computer Science graduate with a passion for writing code that solves real problems.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Computer Science graduate</strong> from Al-Qalam University Katsina (Second Class Upper Honours, 2024) with a strong foundation in full-stack web development and Java programming.</p>
+        <p>I enjoy building web applications from scratch — from designing the database to writing the front-end interface. My final-year project was a complete <strong>web-based data collection and analysis application</strong> built with Java, JavaScript, jQuery, HTML, CSS, and MySQL.</p>
+        <p>I am currently based in Katsina, Nigeria and am available for <strong>fully remote roles</strong> worldwide. I bring reliability, attention to detail, and a willingness to learn fast.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">2nd Class Upper</div>
+          <div class="stat-label">B.Sc. Computer Science — Al-Qalam University</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Web applications built and deployed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Technologies in active use</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30+ hrs/week</div>
+          <div class="stat-label">Available for remote work</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">What I Know</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>Front-End</h3>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">jQuery</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>Back-End</h3>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">OOP</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>Database</h3>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span>
+          <span class="tag">SQL Queries</span>
+          <span class="tag">Database Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛠️</div>
+        <h3>Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">What I've Built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-visual">💰</div>
+        <div class="project-info">
+          <div class="project-badge">Live Project</div>
+          <h3>DataFlow — Expense Tracker</h3>
+          <p>A personal finance web app that lets users track income and expenses in real time. Transactions are saved across sessions and the balance updates instantly without page reload.</p>
+          <div class="project-tech">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">localStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="https://saifudeen204.github.io/data-analyzer" target="_blank" class="link-btn link-live">Live Demo</a>
+            <a href="https://github.com/Saifudeen204/data-analyzer" target="_blank" class="link-btn link-code">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual alt">📊</div>
+        <div class="project-info">
+          <div class="project-badge">Final Year Project</div>
+          <h3>Web-Based Data Collection & Analysis App</h3>
+          <p>A full-stack web application built as a final-year undergraduate project. Users can collect, store, and analyse structured data through a dynamic browser interface backed by a MySQL database.</p>
+          <div class="project-tech">
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">jQuery</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Saifudeen204" target="_blank" class="link-btn link-code">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">My Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-timeline">
+      <div class="edu-card">
+        <div class="edu-year">2020–2024</div>
+        <div>
+          <h3>B.Sc. Computer Science</h3>
+          <div class="school">Al-Qalam University, Katsina</div>
+          <div class="grade">🏅 Second Class Upper Honours — Graduated August 2024</div>
+          <div class="grade">Relevant coursework: Data Structures, Database Systems, Software Engineering, OOP</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2018</div>
+        <div>
+          <h3>Certificate in Computer Training</h3>
+          <div class="school">Manpower Development Institute</div>
+          <div class="grade">Practical training in computer applications, word processing, and spreadsheet management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="contact-desc">I'm actively looking for remote junior developer roles. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:saifullahibabasaid@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        saifullahibabasaid@gmail.com
+      </a>
+      <a href="https://github.com/Saifudeen204" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💻</span>
+        github.com/Saifudeen204
+      </a>
+      <a href="https://saifudeen204.github.io/data-analyzer" target="_blank" class="contact-link">
+        <span class="contact-link-icon">🌐</span>
+        Live Portfolio Project
+      </a>
+    </div>
+    <a href="mailto:saifullahibabasaid@gmail.com" class="btn-primary">Hire Me</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Saifullahi Baba Said — Built with HTML, CSS & JavaScript</p>
+</footer>
+
+</body>
+</html>
