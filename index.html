@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Saifullahi Baba Said — Junior Web Developer</title>
+  <title>Saifullahi Baba Said — Full Stack Developer</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -195,6 +195,9 @@
     .project-visual.alt {
       background: linear-gradient(135deg, #1a3a1a 0%, #2d6a2d 100%);
     }
+    .project-visual.tech {
+      background: linear-gradient(135deg, #0D1B2A 0%, #3B9FD1 100%);
+    }
     .project-info { padding: 28px 24px; }
     .project-badge {
       display: inline-block;
@@ -303,10 +306,11 @@
   <div class="hero-content">
     <div class="hero-badge">📍 Katsina, Nigeria — Open to Remote Work</div>
     <h1>Saifullahi<br/><span>Baba Said</span></h1>
-    <div class="hero-role">Junior Web & Software Developer</div>
+    <div class="hero-role">Full Stack Web Developer</div>
     <p class="hero-desc">
-      I build clean, functional web applications using JavaScript, Java, HTML, CSS, and MySQL.
-      Computer Science graduate with a passion for writing code that solves real problems.
+      I build and deploy complete web applications — from React front-ends to Node.js/Express APIs
+      backed by MongoDB and MySQL. Computer Science graduate with a passion for shipping real,
+      working software.
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View My Work</a>
@@ -323,7 +327,7 @@
     <div class="about-grid">
       <div class="about-text">
         <p>I'm a <strong>Computer Science graduate</strong> from Al-Qalam University Katsina (Second Class Upper Honours, 2024) with a strong foundation in full-stack web development and Java programming.</p>
-        <p>I enjoy building web applications from scratch — from designing the database to writing the front-end interface. My final-year project was a complete <strong>web-based data collection and analysis application</strong> built with Java, JavaScript, jQuery, HTML, CSS, and MySQL.</p>
+        <p>I've built and deployed complete full-stack applications — including a <strong>phonebook app with a React front-end, Express REST API, and MongoDB Atlas database</strong> — and a final-year project combining Java, JavaScript, jQuery, and MySQL for real-time data collection and analysis.</p>
         <p>I am currently based in Katsina, Nigeria and am available for <strong>fully remote roles</strong> worldwide. I bring reliability, attention to detail, and a willingness to learn fast.</p>
       </div>
       <div class="about-stats">
@@ -332,12 +336,12 @@
           <div class="stat-label">B.Sc. Computer Science — Al-Qalam University</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">2+</div>
-          <div class="stat-label">Web applications built and deployed</div>
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Full-stack web applications built and deployed</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">5+</div>
-          <div class="stat-label">Technologies in active use</div>
+          <div class="stat-number">MERN-ready</div>
+          <div class="stat-label">React, Node.js, Express, MongoDB</div>
         </div>
         <div class="stat-card">
           <div class="stat-number">30+ hrs/week</div>
@@ -358,18 +362,19 @@
         <div class="skill-icon">🌐</div>
         <h3>Front-End</h3>
         <div class="skill-tags">
+          <span class="tag">React</span>
           <span class="tag">HTML5</span>
           <span class="tag">CSS3</span>
           <span class="tag">JavaScript</span>
-          <span class="tag">jQuery</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-icon">⚙️</div>
         <h3>Back-End</h3>
         <div class="skill-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
           <span class="tag">Java</span>
-          <span class="tag">OOP</span>
           <span class="tag">REST APIs</span>
         </div>
       </div>
@@ -377,8 +382,8 @@
         <div class="skill-icon">🗄️</div>
         <h3>Database</h3>
         <div class="skill-tags">
+          <span class="tag">MongoDB</span>
           <span class="tag">MySQL</span>
-          <span class="tag">SQL Queries</span>
           <span class="tag">Database Design</span>
         </div>
       </div>
@@ -388,8 +393,8 @@
         <div class="skill-tags">
           <span class="tag">Git</span>
           <span class="tag">GitHub</span>
+          <span class="tag">Railway</span>
           <span class="tag">GitHub Pages</span>
-          <span class="tag">VS Code</span>
         </div>
       </div>
     </div>
@@ -402,6 +407,26 @@
     <div class="section-label">What I've Built</div>
     <h2 class="section-title">Projects</h2>
     <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-visual tech">📞</div>
+        <div class="project-info">
+          <div class="project-badge">Full-Stack · Live Deployment</div>
+          <h3>Phonebook App — Contact Management System</h3>
+          <p>A complete full-stack contact manager with a React front-end, an Express REST API, and MongoDB Atlas for persistent storage. Includes schema validation, unique-name enforcement, centralized error handling, and real-time error notifications. Built and deployed entirely from an Android phone.</p>
+          <div class="project-tech">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Railway</span>
+          </div>
+          <div class="project-links">
+            <a href="https://phonebook-backend-production-716a.up.railway.app/" target="_blank" class="link-btn link-live">Live Demo</a>
+            <a href="https://github.com/Saifudeen204/phonebook-backend" target="_blank" class="link-btn link-code">GitHub</a>
+          </div>
+        </div>
+      </div>
 
       <div class="project-card">
         <div class="project-visual">💰</div>
@@ -487,19 +512,9 @@
         <span class="contact-link-icon">💻</span>
         github.com/Saifudeen204
       </a>
-      <a href="https://saifudeen204.github.io/data-analyzer" target="_blank" class="contact-link">
+      <a href="https://phonebook-backend-production-716a.up.railway.app/" target="_blank" class="contact-link">
         <span class="contact-link-icon">🌐</span>
-        Live Portfolio Project
+        Live Phonebook App
       </a>
     </div>
-    <a href="mailto:saifullahibabasaid@gmail.com" class="btn-primary">Hire Me</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Saifullahi Baba Said — Built with HTML, CSS & JavaScript</p>
-</footer>
-
-</body>
-</html>
+    <a href="mailto:saifullahibabasaid@gmail.
